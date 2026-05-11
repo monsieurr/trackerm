@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-ui="classic">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Minimalist Task & Time Tracker</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <header id="top">
+        <h1 class="sr-only" data-i18n="app_title">Minimalist Task & Time Tracker</h1>
+        <p class="brand-orb-row">
+          <button
+            id="accent-orb"
+            class="accent-orb"
+            type="button"
+            aria-label="Accent orb"
+            data-i18n-aria-label="orb_label"
+            title="Accent orb"></button>
+        </p>
+        <p class="tiny controls top-controls">
+          <button id="language-toggle" type="button">FR</button>
+          <span id="language-label" data-i18n="language_label">ENGLISH</span>
+        </p>
+      </header>
+      <nav class="menu" aria-label="Section navigation">
+        <a href="#timer" data-i18n="nav_timer">Timer</a>
+        <a href="#tasks" data-i18n="nav_tasks">Tasks</a>
+        <a href="#soundscape" data-i18n="nav_soundscape">Soundscape</a>
+        <a href="#calendar" data-i18n="nav_calendar">Calendar</a>
+        <a href="#jardin" data-i18n="nav_daily_mood">Daily Mood and Feelings</a>
+        <a href="#beck" data-i18n="nav_beck">Observations</a>
+        <a href="#data" data-i18n="nav_data">Import/Export</a>
+      </nav>
+      <div class="sidebar-actions" aria-label="Sidebar controls">
+        <p class="small" data-i18n="sidebar_display_date">Displayed day</p>
+        <p class="controls sidebar-date-controls">
+          <button id="day-prev" type="button" aria-label="Previous day" data-i18n-aria-label="day_prev_label">&lt;</button>
+          <input id="day-picker" type="date" aria-label="Displayed day" data-i18n-aria-label="sidebar_display_date">
+          <button id="day-next" type="button" aria-label="Next day" data-i18n-aria-label="day_next_label">&gt;</button>
+        </p>
+        <p><a href="#" id="day-today" data-i18n="day_today">Go to Today</a></p>
+        <p><a href="#" id="theme-toggle">Switch to Dark</a></p>
+        <p><a href="#" id="style-toggle">Switch to Modern UI</a></p>
+      </div>
+    </aside>
+
+    <main>
+      <section id="tasks">
+        <h2 data-i18n="tasks_title">Tasks & Habits</h2>
+        <form id="task-form">
+          <label for="task-input" data-i18n="tasks_add_label">Add tasks</label>
+          <input id="task-input" name="task" type="text" data-i18n-placeholder="tasks_input_placeholder" placeholder="Gym, Coding, Reading" required>
+          <p class="controls">
+            <label for="task-repeat">
+              <input id="task-repeat" name="task-repeat" type="checkbox" checked>
+              <span data-i18n="tasks_repeat_label">Repeat</span>
+            </label>
+          </p>
+          <button type="submit" data-i18n="tasks_add_button">Add Task</button>
+        </form>
+        <p class="small" data-i18n="tasks_toggle_hint">Click a task to toggle completion for today.</p>
+        <ul id="task-list" class="task-list"></ul>
+
+        <h3 data-i18n="tasks_last7">Last 7 Days</h3>
+        <table class="week-table" id="week-table" aria-label="Last seven days summary"></table>
+      </section>
+
+      <section id="calendar">
+        <h2 data-i18n="calendar_title">Calendar View</h2>
+        <p class="controls">
+          <a href="#" id="prev-month" data-i18n="calendar_prev">Previous Month</a>
+          <strong id="month-label"></strong>
+          <a href="#" id="next-month" data-i18n="calendar_next">Next Month</a>
+        </p>
+        <p class="small" data-i18n="calendar_click_hint">Click a day number to load that day across sections.</p>
+        <table id="calendar-table" aria-label="Monthly task completion calendar"></table>
+      </section>
+
+      <section id="timer">
+        <h2 id="timer-title">Chronometre</h2>
+        <p id="timer-display">00:00:00</p>
+        <p class="controls timer-mode-controls">
+          <button id="timer-mode-toggle" type="button" aria-pressed="false">Switch to Countdown</button>
+        </p>
+        <p class="controls timer-countdown-controls" id="timer-countdown-controls">
+          <label for="timer-countdown-slider" data-i18n="timer_countdown_label">Countdown duration</label>
+          <input id="timer-countdown-slider" type="range" min="0" max="86400" step="30" value="300" aria-label="Countdown duration" data-i18n-aria-label="timer_countdown_label">
+          <span id="timer-countdown-value">00:05:00</span>
+        </p>
+        <p>
+          <button id="timer-start" type="button" data-i18n="timer_start">Start</button>
+          <button id="timer-stop" type="button" data-i18n="timer_stop">Stop</button>
+          <button id="timer-reset" type="button" data-i18n="timer_reset">Reset</button>
+        </p>
+      </section>
+
+      <section id="soundscape">
+        <h2 data-i18n="soundscape_title">Soundscape Mixer</h2>
+        <p class="small" data-i18n="soundscape_description">Create a unique ambient mix with five sound layers.</p>
+        <p class="controls">
+          <button id="soundscape-toggle" type="button" aria-pressed="false" data-i18n="soundscape_toggle_start">Start Soundscape</button>
+          <strong id="soundscape-status" data-i18n="soundscape_status_off">Off</strong>
+        </p>
+        <div class="soundscape-grid">
+          <p class="controls soundscape-row">
+            <label for="soundscape-cafe" data-i18n="soundscape_cafe">Cafe</label>
+            <input id="soundscape-cafe" type="range" min="0" max="100" step="1" value="0">
+            <span id="soundscape-cafe-value">0</span>
+          </p>
+          <p class="controls soundscape-row">
+            <label for="soundscape-fire" data-i18n="soundscape_fire">Fire</label>
+            <input id="soundscape-fire" type="range" min="0" max="100" step="1" value="0">
+            <span id="soundscape-fire-value">0</span>
+          </p>
+          <p class="controls soundscape-row">
+            <label for="soundscape-rain" data-i18n="soundscape_rain">Rain</label>
+            <input id="soundscape-rain" type="range" min="0" max="100" step="1" value="0">
+            <span id="soundscape-rain-value">0</span>
+          </p>
+          <p class="controls soundscape-row">
+            <label for="soundscape-wind" data-i18n="soundscape_wind">Wind</label>
+            <input id="soundscape-wind" type="range" min="0" max="100" step="1" value="0">
+            <span id="soundscape-wind-value">0</span>
+          </p>
+          <p class="controls soundscape-row">
+            <label for="soundscape-storm" data-i18n="soundscape_storm">Storm</label>
+            <input id="soundscape-storm" type="range" min="0" max="100" step="1" value="0">
+            <span id="soundscape-storm-value">0</span>
+          </p>
+        </div>
+      </section>
+
+      <section id="jardin">
+        <h2 data-i18n="daily_title">Daily Mood and Feelings</h2>
+        <p><strong id="observation-date"></strong></p>
+        <div class="jardin-grid">
+          <div>
+            <h3 data-i18n="daily_mood_prompt">How do you feel today?</h3>
+            <p id="mood-buttons" class="mood-buttons"></p>
+          </div>
+          <div>
+            <h3 data-i18n="daily_indicators_title">Key Indicators</h3>
+            <p>
+              <label for="metric-sleep" data-i18n="daily_sleep">Sleep quality</label>
+              <input id="metric-sleep" type="range" min="0" max="100" step="1">
+              <span id="metric-sleep-value">0</span>
+            </p>
+            <p>
+              <label for="metric-social" data-i18n="daily_social">Social interaction quality</label>
+              <input id="metric-social" type="range" min="0" max="100" step="1">
+              <span id="metric-social-value">0</span>
+            </p>
+            <p>
+              <label for="metric-isolation" data-i18n="daily_isolation">Isolation feeling</label>
+              <input id="metric-isolation" type="range" min="0" max="100" step="1">
+              <span id="metric-isolation-value">0</span>
+            </p>
+          </div>
+        </div>
+        <h3 data-i18n="daily_goal_notes_title">Goal Notes (Displayed Day)</h3>
+        <table id="goal-notes-table" aria-label="Daily goal notes"></table>
+        <p>
+          <label for="day-note" data-i18n="daily_general_note">General day note</label>
+          <textarea id="day-note" data-i18n-placeholder="daily_general_note_placeholder" placeholder="Context, events, behavior around you..."></textarea>
+        </p>
+      </section>
+
+      <section id="beck">
+        <h2 data-i18n="beck_title">Observations</h2>
+        <p><strong id="beck-date"></strong></p>
+        <p class="controls beck-entry-controls">
+          <label for="beck-entry-select" data-i18n="beck_entry_label">Entry</label>
+          <select id="beck-entry-select" aria-label="Beck entry" data-i18n-aria-label="beck_entry_label"></select>
+          <button id="beck-entry-add" type="button" data-i18n="beck_entry_add">New entry</button>
+          <button id="beck-entry-delete" type="button" data-i18n="beck_entry_delete">Delete entry</button>
+        </p>
+        <div class="beck-layout">
+          <div class="beck-steps" id="beck-steps"></div>
+          <div class="beck-panel">
+            <div class="beck-step-content" id="beck-step-1">
+              <h3 data-i18n="beck_step1_title">1. Situation</h3>
+              <p>
+                <label for="beck-date-input" data-i18n="beck_when_date">When (date)</label>
+                <input id="beck-date-input" type="date">
+              </p>
+              <p>
+                <label for="beck-time-input" data-i18n="beck_when_time">When (time)</label>
+                <input id="beck-time-input" type="time">
+              </p>
+              <p>
+                <label for="beck-situation-text" data-i18n="beck_situation_prompt">Describe the stressful situation</label>
+                <textarea id="beck-situation-text" data-i18n-placeholder="beck_situation_placeholder" placeholder="Describe what happened"></textarea>
+              </p>
+              <p data-i18n="beck_where_label">Where were you?</p>
+              <p id="beck-where-chips" class="chip-group"></p>
+              <p class="controls">
+                <input id="beck-where-input" type="text" data-i18n-placeholder="beck_where_placeholder" placeholder="Add another place">
+                <button id="beck-where-add" type="button" data-i18n="beck_add_place">Add place</button>
+              </p>
+              <p data-i18n="beck_who_label">Who were you with?</p>
+              <p id="beck-who-chips" class="chip-group"></p>
+              <p class="controls">
+                <input id="beck-who-input" type="text" data-i18n-placeholder="beck_who_placeholder" placeholder="Add another person">
+                <button id="beck-who-add" type="button" data-i18n="beck_add_person">Add person</button>
+              </p>
+            </div>
+
+            <div class="beck-step-content" id="beck-step-2">
+              <h3 data-i18n="beck_step2_title">2. Emotions</h3>
+              <p data-i18n="beck_primary_emotion">Primary emotion</p>
+              <p id="beck-primary-emotion-chips" class="chip-group"></p>
+              <p>
+                <label for="beck-intensity" data-i18n="beck_emotion_intensity">Emotion intensity (0-10)</label>
+                <input id="beck-intensity" type="range" min="0" max="10" step="1">
+                <span id="beck-intensity-value">0</span>
+              </p>
+              <p data-i18n="beck_secondary_emotions">Other emotions</p>
+              <p id="beck-secondary-emotion-chips" class="chip-group"></p>
+              <p class="controls">
+                <input id="beck-emotion-input" type="text" data-i18n-placeholder="beck_emotion_placeholder" placeholder="Add another emotion">
+                <button id="beck-emotion-add" type="button" data-i18n="beck_add_emotion">Add emotion</button>
+              </p>
+            </div>
+
+            <div class="beck-step-content" id="beck-step-3">
+              <h3 data-i18n="beck_step3_title">3. Thoughts</h3>
+              <p>
+                <label for="beck-thought-text" data-i18n="beck_thought_prompt">Thought that crossed your mind</label>
+                <textarea id="beck-thought-text" data-i18n-placeholder="beck_thought_placeholder" placeholder="My thought..."></textarea>
+              </p>
+              <p>
+                <label for="beck-thought-belief" data-i18n="beck_thought_belief">How true did it feel? (0-10)</label>
+                <input id="beck-thought-belief" type="range" min="0" max="10" step="1">
+                <span id="beck-thought-belief-value">0</span>
+              </p>
+              <p>
+                <label for="beck-memory-text" data-i18n="beck_memory_prompt">Images or memories that appeared</label>
+                <textarea id="beck-memory-text" data-i18n-placeholder="beck_memory_placeholder" placeholder="Memories, images..."></textarea>
+              </p>
+            </div>
+
+            <div class="beck-step-content" id="beck-step-4">
+              <h3 data-i18n="beck_step4_title">4. Behavior and Results</h3>
+              <p>
+                <label for="beck-behavior-text" data-i18n="beck_behavior_prompt">What did you do?</label>
+                <textarea id="beck-behavior-text" data-i18n-placeholder="beck_behavior_placeholder" placeholder="I did..."></textarea>
+              </p>
+              <p>
+                <label for="beck-results-text" data-i18n="beck_results_prompt">Immediate results</label>
+                <textarea id="beck-results-text" data-i18n-placeholder="beck_results_placeholder" placeholder="What happened right after?"></textarea>
+              </p>
+              <p>
+                <label for="beck-entourage-text" data-i18n="beck_entourage_prompt">Reaction of people around you</label>
+                <textarea id="beck-entourage-text" data-i18n-placeholder="beck_entourage_placeholder" placeholder="How others reacted"></textarea>
+              </p>
+            </div>
+
+            <div class="beck-step-content" id="beck-step-5">
+              <h3 data-i18n="beck_step5_title">5. Restructuring</h3>
+              <p>
+                <label for="beck-for-text" data-i18n="beck_for_prompt">Arguments supporting the thought</label>
+                <textarea id="beck-for-text" data-i18n-placeholder="beck_for_placeholder" placeholder="Evidence for..."></textarea>
+              </p>
+              <p>
+                <label for="beck-against-text" data-i18n="beck_against_prompt">Arguments against the thought</label>
+                <textarea id="beck-against-text" data-i18n-placeholder="beck_against_placeholder" placeholder="Evidence against..."></textarea>
+              </p>
+              <p>
+                <label for="beck-nuanced-text" data-i18n="beck_nuanced_prompt">Balanced / nuanced thought</label>
+                <textarea id="beck-nuanced-text" data-i18n-placeholder="beck_nuanced_placeholder" placeholder="A more balanced thought"></textarea>
+              </p>
+              <p>
+                <label for="beck-belief-now" data-i18n="beck_belief_now">How true does the initial thought feel now? (0-10)</label>
+                <input id="beck-belief-now" type="range" min="0" max="10" step="1">
+                <span id="beck-belief-now-value">0</span>
+              </p>
+            </div>
+            <p class="controls beck-nav-controls">
+              <button id="beck-prev" type="button" data-i18n="beck_prev">Previous</button>
+              <button id="beck-next" type="button" data-i18n="beck_next">Continue</button>
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section id="data">
+        <h2 data-i18n="data_title">Data Portability</h2>
+        <p>
+          <a id="export-md" href="#" data-i18n="data_export_link">Export Markdown</a>
+        </p>
+        <p class="small" data-i18n="data_import_hint">Import `.md` (this app format) or Jardin Mental export `.txt`.</p>
+        <p>
+          <label for="import-file" data-i18n="data_upload_label">Upload file</label>
+          <input id="import-file" type="file" accept=".md,.txt,.json,text/plain,text/markdown,application/json">
+        </p>
+        <p>
+          <label for="import-text" data-i18n="data_paste_label">Or paste content</label>
+          <textarea id="import-text" data-i18n-placeholder="data_paste_placeholder" placeholder="Paste Markdown or Jardin Mental export JSON"></textarea>
+        </p>
+        <p>
+          <button id="import-button" type="button" data-i18n="data_import_button">Import Data</button>
+        </p>
+        <p id="message" class="message" aria-live="polite"></p>
+      </section>
+    </main>
+  </div>
+
+  <footer>
+    <p><a href="#top" id="back-to-top" data-i18n="footer_top">Back to top</a></p>
+  </footer>
+
+  <script src="shared.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

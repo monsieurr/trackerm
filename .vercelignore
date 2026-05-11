@@ -1,0 +1,15 @@
+# Private/internal docs
+AGENTS.md
+refs/
+
+# Local/system artifacts
+.DS_Store
+.env
+.env.*
+*.log
+*.tmp
+
+# Optional heavy artifacts
+*.zip
+*.db
+*.sqlite

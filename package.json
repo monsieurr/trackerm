@@ -1,0 +1,13 @@
+{
+  "name": "mentaly",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Minimalist task, timer, mood, and observation tracker (vanilla web app).",
+  "scripts": {
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix"
+  },
+  "devDependencies": {
+    "eslint": "^9.15.0"
+  }
+}

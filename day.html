@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-ui="classic">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Day Details - Mentaly</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    body { max-width: 1200px; }
+    .day-layout { display: grid; grid-template-columns: 1fr; gap: 0.75rem; }
+    .section-list { margin: 0.35rem 0 0; padding-left: 1rem; }
+    .section-list li { margin-bottom: 0.3rem; }
+    .entry-card {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-control);
+      background: var(--table-head-bg);
+      padding: 0.55rem;
+      margin-bottom: 0.5rem;
+    }
+    .entry-table { width: 100%; border-collapse: collapse; }
+    .entry-table th, .entry-table td {
+      border: 1px solid var(--border);
+      padding: 0.24rem;
+      text-align: left;
+      vertical-align: top;
+    }
+    .entry-table th { width: 30%; background: var(--surface); }
+  </style>
+</head>
+<body>
+  <header id="top">
+    <h1 id="page-title">Day Details</h1>
+    <p class="controls">
+      <a id="back-link" href="index.html">Back to Main App</a>
+    </p>
+    <p><strong id="day-label"></strong></p>
+  </header>
+
+  <main class="day-layout">
+    <section>
+      <h2 id="tasks-title">Tasks</h2>
+      <ul id="tasks-list" class="section-list"></ul>
+      <p id="tasks-empty" class="small"></p>
+    </section>
+
+    <section>
+      <h2 id="timer-title">Timer Sessions</h2>
+      <ul id="timer-list" class="section-list"></ul>
+      <p id="timer-empty" class="small"></p>
+    </section>
+
+    <section>
+      <h2 id="mood-title">Daily Mood and Feelings</h2>
+      <table id="mood-table" class="entry-table"></table>
+      <p id="mood-empty" class="small"></p>
+    </section>
+
+    <section>
+      <h2 id="beck-title">Observations</h2>
+      <div id="beck-list"></div>
+      <p id="beck-empty" class="small"></p>
+    </section>
+  </main>
+
+  <footer>
+    <p><a href="#top">Back to top</a></p>
+  </footer>
+
+  <script src="shared.js"></script>
+  <script src="day.js"></script>
+</body>
+</html>

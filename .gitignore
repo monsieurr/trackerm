@@ -1,0 +1,43 @@
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+.Spotlight-V100
+.Trashes
+
+# Editors / IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+*.orig
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Environment / secrets
+.env
+.env.*
+!.env.example
+
+# Dependency and build artifacts
+node_modules/
+dist/
+build/
+coverage/
+.cache/
+
+# Vercel local metadata
+.vercel/
+
+# Temporary files
+tmp/
+*.tmp
+
+# Internal docs
+AGENTS.md
